@@ -1,0 +1,53 @@
+---
+# ===================== EDIT THESE BEFORE RUNNING =====================
+
+# --- Website / Linux user -------------------------------------------
+web_user: "wordpressuser"                 # Linux user (SFTP user) created under /home
+web_user_password: "CHANGE_ME_BEFORE_RUNNING"
+site_name: "myblog"               # website folder name
+# Root directory becomes: /home/<web_user>/<site_name>/public
+
+# Leave empty to auto-detect the EC2 public IP (no domain needed).
+# If you later get a domain, put it here (e.g. "blog.example.com").
+site_host: ""
+
+# --- Database ---------------------------------------------------------
+db_name: "wordpress"
+db_user: "wpuser"
+db_password: "CHANGE_ME_BEFORE_RUNNING"
+
+# --- phpMyAdmin -------------------------------------------------------
+pma_basic_auth_enabled: true      # extra login popup in front of phpMyAdmin
+pma_basic_user: "pmaadmin"
+pma_basic_password: "CHANGE_ME_BEFORE_RUNNING"
+
+# --- WordPress --------------------------------------------------------
+wp_title: "My WordPress Website"
+wp_tagline: "A WordPress website hosted on AWS"
+wp_admin_user: "wpadmin"
+wp_admin_password: "CHANGE_ME_BEFORE_RUNNING"
+wp_admin_email: "admin@example.com"
+wp_timezone: "Asia/Kolkata"
+wp_post_title: "Welcome to My Website"
+wp_post_slug: "welcome"
+
+# ===================== ADVANCED (usually leave) ======================
+
+# Task says "MySQL 10.6" - 10.6 is a MariaDB version number.
+#   mariadb_org -> MariaDB 10.6 from the official MariaDB repo (matches the task)
+#   amazon      -> MariaDB 10.11 from Amazon Linux's own repo (fallback if 10.6 repo fails)
+mariadb_install_source: "mariadb_org"
+mariadb_version: "10.6"
+
+php_version: "8.2"                # Amazon Linux 2023 ships PHP 8.2
+
+# Self-signed certificate (free, works without a domain, browser shows a warning)
+ssl_days: 365
+
+# phpMyAdmin download
+phpmyadmin_url: "https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz"
+
+# ---- derived paths (do not edit) ----
+web_home: "/home/{{ web_user }}"
+site_root: "/home/{{ web_user }}/{{ site_name }}"
+web_root: "/home/{{ web_user }}/{{ site_name }}/public"

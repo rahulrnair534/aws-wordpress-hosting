@@ -1,0 +1,2 @@
+[webservers]
+wordpress-server ansible_host=YOUR_EC2_PUBLIC_IP ansible_user=ec2-user

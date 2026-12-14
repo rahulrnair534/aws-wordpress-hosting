@@ -1,0 +1,38 @@
+# Actual credentials and private configuration
+group_vars/all.yml
+inventory/hosts.ini
+inventory/local.ini
+.env
+.env.*
+
+# SSH keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# AWS credentials and exported secrets
+*.csv
+*credentials*.txt
+*credentials*.yml
+vault-pass*
+
+# Backups
+*.backup
+*.bak
+
+# Ansible temporary files
+*.retry
+
+# Logs and temporary files
+*.log
+.DS_Store
+__pycache__/
+.venv/
+
+# Terraform files, if added later
+.terraform/
+*.tfstate
+*.tfstate.*
